@@ -72,16 +72,16 @@
     .journey{background:var(--soft)}.journey-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:center}.journey h2{font-size:clamp(2.3rem,4.8vw,4.3rem);line-height:1;letter-spacing:-.08em;color:var(--navy);margin:16px 0 21px}.journey p{color:var(--muted);line-height:1.7}.steps{display:grid;gap:10px}.step{display:grid;grid-template-columns:42px 1fr auto;align-items:center;gap:15px;border:1px solid #d9e4f3;border-radius:14px;background:#fff;padding:17px 18px;transition:.35s;position:relative;overflow:hidden;cursor:pointer}.step:hover{transform:translateX(8px);box-shadow:0 14px 35px rgba(6,36,92,.1);border-color:var(--orange)}.step.active-step{border-color:var(--orange);background:linear-gradient(90deg,#ffffff,#fff8ef);box-shadow:0 10px 30px rgba(255,133,0,0.15)}.step b{font:700 .73rem 'Space Mono',monospace;color:var(--orange)}.step strong{font-size:.87rem;color:var(--navy)}.step small{display:block;color:var(--muted);font-size:.7rem;margin-top:2px}.step i{font-style:normal;color:var(--orange)}
 
     /* Conveyor Animation Visual */
-    .journey-conveyor{height:190px;background:linear-gradient(135deg,#06245c,#0b347b);border-radius:20px;margin-bottom:25px;position:relative;overflow:hidden;box-shadow:inset 0 0 30px rgba(0,0,0,0.4);display:flex;align-items:center;padding:0 30px}
-    .conveyor-rollers{position:absolute;bottom:30px;left:0;right:0;height:22px;display:flex;justify-content:space-between;gap:6px;padding:0 10px}
+    .journey-conveyor{height:210px;background:linear-gradient(135deg,#06245c,#0b347b);border-radius:20px;margin-bottom:25px;position:relative;overflow:hidden;box-shadow:inset 0 0 30px rgba(0,0,0,0.4);display:flex;align-items:center;padding:0 30px}
+    .conveyor-rollers{position:absolute;bottom:25px;left:0;right:0;height:22px;display:flex;justify-content:space-between;gap:6px;padding:0 10px}
     .roller{flex:1;height:100%;background:linear-gradient(180deg,#2b4d8a,#0d2550,#2b4d8a);border-radius:4px;border:1px solid rgba(255,255,255,0.15);box-shadow:inset 0 2px 4px rgba(0,0,0,0.5)}
-    .conveyor-package{position:absolute;bottom:52px;left:5%;display:flex;align-items:center;gap:12px;transition:left 0.85s cubic-bezier(0.25, 1, 0.5, 1)}
+    .conveyor-package{position:absolute;bottom:47px;left:5%;display:flex;flex-direction:column;align-items:center;gap:10px;transition:left 0.85s cubic-bezier(0.25, 1, 0.5, 1);z-index:5;transform:translateX(-50%)}
 
-    .mini-box-3d{width:62px;height:52px;background:linear-gradient(135deg,#e3aa6a,#b37a3c);border-radius:6px;position:relative;box-shadow:0 10px 22px rgba(0,0,0,0.4);border:1px solid #8e5824;display:grid;place-items:center}
+    .mini-box-3d{width:60px;height:50px;flex-shrink:0;background:linear-gradient(135deg,#e3aa6a,#b37a3c);border-radius:6px;position:relative;box-shadow:0 10px 22px rgba(0,0,0,0.4);border:1px solid #8e5824;display:grid;place-items:center}
     .mini-box-3d::before{content:'';position:absolute;top:0;bottom:0;left:48%;width:10px;background:var(--orange);transform:translateX(-50%)}
     .mini-box-3d span{font-size:22px;position:relative;z-index:2}
 
-    .conveyor-status{background:rgba(255,255,255,0.96);color:var(--navy);padding:8px 16px;border-radius:20px;font:800 11px 'Space Mono',monospace;box-shadow:0 6px 20px rgba(0,0,0,0.25);display:flex;align-items:center;gap:8px;border:1px solid var(--orange)}
+    .conveyor-status{background:rgba(255,255,255,0.96);color:var(--navy);padding:7px 15px;border-radius:20px;font:800 10px 'Space Mono',monospace;box-shadow:0 6px 20px rgba(0,0,0,0.25);display:flex;align-items:center;gap:8px;border:1px solid var(--orange);white-space:nowrap;flex-shrink:0}
     .conveyor-status-dot{width:9px;height:9px;border-radius:50%;background:var(--orange);animation:ping 1.5s infinite}
 
     .services{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line)}.service{min-height:255px;padding:27px;border:1px solid var(--line);position:relative;transition:.35s;transform-style:preserve-3d;perspective:1000px}.service:hover{background:#fff;z-index:2;transform:translateY(-8px) rotateX(4deg) rotateY(-4deg);box-shadow:var(--shadow);border-color:transparent}.service-icon{display:grid;place-items:center;width:46px;height:46px;border-radius:13px;background:linear-gradient(135deg,var(--orange),var(--orange2));color:#fff;font-size:1.25rem;margin-bottom:47px}.service h3{font-size:1.06rem;color:var(--navy);margin-bottom:8px}.service p{font-size:.78rem;color:var(--muted);line-height:1.6}.service a{position:absolute;right:23px;top:22px;color:var(--orange);font-size:1.22rem;opacity:0;transition:.3s}.service:hover a{opacity:1}
@@ -212,11 +212,11 @@
           <div class="roller"></div><div class="roller"></div><div class="roller"></div><div class="roller"></div><div class="roller"></div>
         </div>
         <div class="conveyor-package" id="conveyorPackage">
-          <div class="mini-box-3d"><span>📦</span></div>
           <div class="conveyor-status">
             <span class="conveyor-status-dot"></span>
             <span id="conveyorStatusText">ETAPA 01: RECEBIMENTO</span>
           </div>
+          <div class="mini-box-3d"><span>📦</span></div>
         </div>
       </div>
 
@@ -414,7 +414,7 @@ steps.forEach((step, idx) => {
   step.addEventListener('click', () => {
     steps.forEach(s => s.classList.remove('active-step'));
     step.classList.add('active-step');
-    const pos = (idx / (steps.length - 1)) * 68 + 5; // percentage
+    const pos = (idx / (steps.length - 1)) * 62 + 18; // percentage range 18% to 80% to keep status badge centered and visible within conveyor
     if(conveyorPackage) {
       conveyorPackage.style.left = pos + '%';
     }
