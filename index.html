@@ -22,49 +22,22 @@
     header{position:fixed;z-index:50;top:3px;left:0;right:0;height:77px;background:rgba(251,252,255,.9);backdrop-filter:blur(18px);border-bottom:1px solid transparent;transition:.35s}header.scrolled{height:68px;border-color:var(--line);box-shadow:0 6px 22px rgba(6,36,92,.06)}.nav{height:100%;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:9px;font-size:1.22rem;font-weight:900;letter-spacing:-.07em;color:var(--navy)}.brand-mark{display:grid;grid-template-columns:repeat(2,8px);gap:3px}.brand-mark i{height:8px;border-radius:2px;background:var(--navy)}.brand-mark i:nth-child(2),.brand-mark i:nth-child(3){background:var(--orange)}.brand span{color:var(--orange)}.links{display:flex;align-items:center;gap:22px;font-size:.77rem;color:var(--muted);font-weight:700}.links a{position:relative}.links a:after{content:'';position:absolute;bottom:-7px;left:0;width:0;height:2px;background:var(--orange);transition:.3s}.links a:hover{color:var(--navy)}.links a:hover:after{width:100%}.menu-btn{display:none;border:0;background:none;font-size:1.5rem;color:var(--navy);cursor:pointer}
     .hero{padding:155px 0 85px;min-height:730px;background:linear-gradient(125deg,#fbfcff 0%,#eef5ff 58%,#fff1dc 100%);overflow:hidden;position:relative}.hero:after{content:'';position:absolute;width:690px;height:690px;border-radius:50%;right:-260px;top:50px;background:radial-gradient(circle,rgba(255,179,36,.36),transparent 68%);animation:float 10s ease-in-out infinite}.hero-grid{display:grid;grid-template-columns:1.07fr .93fr;gap:60px;align-items:center;position:relative;z-index:1}.hero h1{font-size:clamp(3.25rem,6.6vw,6.1rem);line-height:.93;letter-spacing:-.087em;color:var(--navy);margin:18px 0 23px}.hero h1 span{color:var(--orange)}.hero p{max-width:565px;color:var(--muted);font-size:1.04rem;line-height:1.7}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.hero-mini{display:flex;gap:17px;flex-wrap:wrap;margin-top:25px;font-size:.71rem;color:var(--muted)}.hero-mini b{color:var(--navy)}.hero-visual{min-height:480px;border-radius:28px;background:#05173e;position:relative;overflow:hidden;box-shadow:var(--shadow)}.hero-visual:before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 48px,rgba(255,255,255,.04) 49px 50px);z-index:1}.visual-label{position:absolute;top:26px;left:27px;color:#fff;font:700 .68rem 'Space Mono',monospace;letter-spacing:.08em;z-index:5}.visual-main{position:absolute;left:29px;bottom:31px;color:#fff;z-index:5}.visual-main small{display:block;color:var(--orange2);font:700 .68rem 'Space Mono',monospace;letter-spacing:.08em;margin-bottom:8px}.visual-main strong{font-size:2.1rem;line-height:.98;letter-spacing:-.075em}.visual-stat{position:absolute;right:18px;bottom:25px;width:220px;border-radius:18px;padding:20px;background:#fff;box-shadow:var(--shadow);z-index:5}.visual-stat strong{display:block;color:var(--orange);font-size:1.6rem;letter-spacing:-.07em}.visual-stat span{display:block;font-size:.72rem;line-height:1.45;color:var(--muted);margin-top:4px}.scroll-hint{position:absolute;bottom:20px;left:50%;font:700 .64rem 'Space Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);transform:translateX(-50%)}
 
-    /* Diagonal Golden Route Line in Hero Card */
-    .hero-route-line{position:absolute;top:70%;left:-20%;width:140%;height:3px;background:linear-gradient(90deg,#9e631d,#e08d24,#ffa826,#c87313);transform:rotate(-22deg);transform-origin:center;z-index:2;box-shadow:0 0 12px rgba(255,168,38,0.5)}
+    /* Diagonal Golden Route Line in Hero Card - positioned cleanly in dark background space */
+    .hero-route-line{position:absolute;top:38%;left:-10%;width:130%;height:2px;background:linear-gradient(90deg,rgba(255,133,0,0.1),#ff8500,#ffb324,rgba(255,133,0,0.1));transform:rotate(-14deg);transform-origin:center;z-index:2;box-shadow:0 0 15px rgba(255,168,38,0.6);pointer-events:none}
 
-    /* Package Elements Styles matching Reference Image */
-    .package-container{position:absolute;inset:0;pointer-events:none;z-index:3;perspective:1000px}
-    .package-box{position:absolute;transform-style:preserve-3d;will-change:transform}
+    /* SVG Isometric Scene & Telemetry Badges */
+    .hero-iso-scene{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+    .iso-group{will-change:transform;transition:transform 0.3s ease-out}
+    .route-dash-path{stroke-dasharray:8 12;animation:dashFlow 20s linear infinite}
+    @keyframes dashFlow{to{stroke-dashoffset:-200}}
 
-    /* Box 1 (Main Big Box REG-8824) */
-    .box-1-wrapper{top:18%;right:26%}
-    .box-2-wrapper{top:20%;right:8%}
-    .box-3-wrapper{top:52%;right:20%}
+    /* Telemetry Glassmorphic Badges */
+    .iso-badge{position:absolute;background:rgba(6,36,92,0.92);backdrop-filter:blur(10px);color:#fff;padding:6px 14px;border-radius:20px;font:800 10px 'Space Mono',monospace;letter-spacing:0.05em;border:1.5px solid var(--orange);box-shadow:0 8px 25px rgba(0,0,0,0.4);white-space:nowrap;z-index:10;display:flex;align-items:center;gap:7px}
+    .iso-badge-dot{width:7px;height:7px;border-radius:50%;background:var(--orange);box-shadow:0 0 8px var(--orange);animation:ping 1.5s infinite}
 
-    .box-cardboard{position:relative;transform-style:preserve-3d;transform:rotateX(-18deg) rotateY(32deg)}
-
-    .b1{width:130px;height:115px}
-    .b2{width:95px;height:85px}
-    .b3{width:115px;height:100px}
-
-    .box-face{position:absolute;border:1px solid rgba(0,0,0,0.18);display:flex;flex-direction:column;justify-content:center;align-items:center;backface-visibility:hidden}
-
-    /* Cardboard Shading */
-    .face-f{background:linear-gradient(135deg,#e3aa6a,#ca8c4c);transform:translateZ(57px)}
-    .face-r{background:linear-gradient(135deg,#b37a3c,#98622a);transform:rotateY(90deg) translateZ(57px)}
-    .face-t{background:linear-gradient(135deg,#f2bf7d,#d89a55);transform:rotateX(90deg) translateZ(57px)}
-
-    .b2 .face-f{transform:translateZ(42px)}
-    .b2 .face-r{transform:rotateY(90deg) translateZ(42px)}
-    .b2 .face-t{transform:rotateX(90deg) translateZ(42px)}
-
-    .b3 .face-f{transform:translateZ(50px)}
-    .b3 .face-r{transform:rotateY(90deg) translateZ(50px)}
-    .b3 .face-t{transform:rotateX(90deg) translateZ(50px)}
-
-    .t-v{position:absolute;top:0;bottom:0;left:48%;width:18px;background:linear-gradient(180deg,#ff8c00,#ff6b00);border-left:1px dashed rgba(255,255,255,0.8);border-right:1px dashed rgba(255,255,255,0.8);transform:translateX(-50%)}
-    .t-h{position:absolute;left:0;right:0;top:48%;height:18px;background:linear-gradient(90deg,#ff8c00,#ff6b00);border-top:1px dashed rgba(255,255,255,0.8);border-bottom:1px dashed rgba(255,255,255,0.8);transform:translateY(-50%)}
-
-    .lbl-reg{background:#fff;color:#06245c;padding:3px 7px;border-radius:2px;font:800 9px 'Space Mono',monospace;box-shadow:0 2px 6px rgba(0,0,0,0.2);border:1px solid #ccc;z-index:2}
-    .lbl-pcs{background:#fff;color:#06245c;padding:3px 6px;border-radius:2px;font:700 8px 'Space Mono',monospace;box-shadow:0 2px 6px rgba(0,0,0,0.2)}
-
-    .tag-transit{position:absolute;top:-28px;left:-10px;background:#06245c;color:#fff;padding:4px 12px;border-radius:14px;font:800 10px 'Space Mono',monospace;letter-spacing:0.04em;border:1.5px solid #ff8500;box-shadow:0 6px 18px rgba(0,0,0,0.4);white-space:nowrap;z-index:10}
-    .tag-exp{position:absolute;top:-28px;right:-15px;background:#06245c;color:#fff;padding:4px 12px;border-radius:14px;font:800 10px 'Space Mono',monospace;letter-spacing:0.04em;border:1.5px solid #ff8500;box-shadow:0 6px 18px rgba(0,0,0,0.4);white-space:nowrap;z-index:10}
-
-    .b-shadow{position:absolute;bottom:-25px;left:5%;width:90%;height:20px;background:rgba(0,0,0,0.45);border-radius:50%;filter:blur(10px);transform:rotateX(75deg)}
+    .badge-pos-1{top:12%;right:32%}
+    .badge-pos-2{top:12%;right:4%}
+    .badge-pos-3{top:45%;right:22%}
 
     .metric-band{background:var(--navy);color:#fff;padding:38px 0}.metrics{display:grid;grid-template-columns:1.35fr repeat(3,1fr);gap:25px;align-items:center}.metric-intro{font-size:.84rem;line-height:1.6;color:#cad8ec}.metric{padding-left:24px;border-left:1px solid rgba(255,255,255,.2)}.metric strong{display:block;color:var(--orange2);font-size:2.15rem;line-height:1;letter-spacing:-.08em}.metric span{display:block;margin-top:7px;color:#cad8ec;font-size:.7rem}
     section{padding:105px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:43px}.section-head h2{margin-top:14px;color:var(--navy);font-size:clamp(2.3rem,4.8vw,4.25rem);line-height:1;letter-spacing:-.08em}.section-head p{max-width:360px;color:var(--muted);font-size:.89rem;line-height:1.65}.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}.split h2{font-size:clamp(2.4rem,5vw,4.6rem);letter-spacing:-.082em;color:var(--navy);line-height:1;margin:15px 0 22px}.split p{color:var(--muted);line-height:1.75;max-width:500px}.operational-card{height:405px;border-radius:25px;overflow:hidden;background:linear-gradient(135deg,#dce7f7,#fff0d8);position:relative;box-shadow:var(--shadow)}.operational-card:before{content:'';position:absolute;inset:18px;border:1px solid rgba(6,36,92,.15);border-radius:18px;background:repeating-linear-gradient(90deg,rgba(6,36,92,.045) 0 50px,transparent 51px 90px)}.operational-card:after{content:'RECEBIMENTO  →  ESTOQUE  →  EXPEDIÇÃO';position:absolute;bottom:28px;left:28px;color:var(--navy);font:700 .75rem 'Space Mono',monospace;letter-spacing:.06em}
@@ -138,46 +111,128 @@
       </div>
     </div>
 
-    <!-- Hero Visual Card strictly matching Reference Image layout -->
+    <!-- Hero Visual Card with Creative SVG Isometric Delivery Hub -->
     <div class="hero-visual" data-reveal id="heroVisual">
       <span class="visual-label">REGLOG / OPERAÇÃO LOGÍSTICA</span>
 
-      <!-- Diagonal Route Line -->
-      <div class="hero-route-line"></div>
+      <!-- Telemetry Floating Badges -->
+      <div class="iso-badge badge-pos-1"><span class="iso-badge-dot"></span>REG-8824 • EM TRÂNSITO</div>
+      <div class="iso-badge badge-pos-2"><span class="iso-badge-dot"></span>SP • PCS</div>
+      <div class="iso-badge badge-pos-3"><span class="iso-badge-dot"></span>EXPEDIÇÃO D+0</div>
 
-      <div class="package-container">
-        <!-- Box 1 (Main REG-8824 Box) -->
-        <div class="package-box box-1-wrapper" id="heroBox1">
-          <div class="tag-transit">REG-8824 • EM TRÂNSITO</div>
-          <div class="box-cardboard b1">
-            <div class="box-face face-f"><div class="t-v"></div><div class="lbl-reg">REG</div></div>
-            <div class="box-face face-r"><div class="t-h"></div></div>
-            <div class="box-face face-t"><div class="t-v"></div><div class="t-h"></div></div>
-          </div>
-          <div class="b-shadow"></div>
-        </div>
+      <!-- Vector Isometric 3D Package Scene -->
+      <svg class="hero-iso-scene" viewBox="0 0 600 480" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <!-- Route Line Glow Filter -->
+          <filter id="routeGlow" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="4" result="blur" />
+            <feComposite in="SourceGraphic" in2="blur" operator="over" />
+          </filter>
+          <filter id="boxShadow" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="8" result="blur" />
+            <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.45 0" />
+          </filter>
 
-        <!-- Box 2 (Smaller SP + PCS Box) -->
-        <div class="package-box box-2-wrapper" id="heroBox2">
-          <div class="box-cardboard b2">
-            <div class="box-face face-f"><div class="lbl-pcs">SP • PCS</div></div>
-            <div class="box-face face-r"><div class="t-h"></div></div>
-            <div class="box-face face-t"><div class="t-v"></div></div>
-          </div>
-          <div class="b-shadow"></div>
-        </div>
+          <!-- Cardboard Gradients -->
+          <linearGradient id="cardboardTop" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#f8cf96" />
+            <stop offset="100%" stop-color="#e2a762" />
+          </linearGradient>
+          <linearGradient id="cardboardFront" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#e2a45d" />
+            <stop offset="100%" stop-color="#be7e38" />
+          </linearGradient>
+          <linearGradient id="cardboardRight" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#ad712e" />
+            <stop offset="100%" stop-color="#885218" />
+          </linearGradient>
 
-        <!-- Box 3 (EXPEDIÇÃO D+0 Box) -->
-        <div class="package-box box-3-wrapper" id="heroBox3">
-          <div class="tag-exp">EXPEDIÇÃO D+0</div>
-          <div class="box-cardboard b3">
-            <div class="box-face face-f"><div class="t-h"></div></div>
-            <div class="box-face face-r"><div class="t-v"></div></div>
-            <div class="box-face face-t"><div class="t-v"></div></div>
-          </div>
-          <div class="b-shadow"></div>
-        </div>
-      </div>
+          <!-- Tape Gradient -->
+          <linearGradient id="tapeGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#ff8500" />
+            <stop offset="50%" stop-color="#ffb324" />
+            <stop offset="100%" stop-color="#ff8500" />
+          </linearGradient>
+        </defs>
+
+        <!-- Route Path Line -->
+        <path d="M -50,300 C 150,260 300,180 650,110" fill="none" stroke="#ff8500" stroke-width="2" opacity="0.4" filter="url(#routeGlow)" />
+        <path d="M -50,300 C 150,260 300,180 650,110" fill="none" stroke="#ffb324" stroke-width="2.5" class="route-dash-path" />
+
+        <!-- Floating Light Nodes on Route -->
+        <circle cx="210" cy="228" r="4" fill="#ffb324" filter="url(#routeGlow)">
+          <animate attributeName="r" values="3;6;3" dur="2s" repeatCount="indefinite" />
+        </circle>
+        <circle cx="420" cy="162" r="4" fill="#ff8500" filter="url(#routeGlow)">
+          <animate attributeName="r" values="3;6;3" dur="2.5s" repeatCount="indefinite" />
+        </circle>
+
+        <!-- ISOMETRIC BOX 1 (Center-Left / Main REG Box) -->
+        <g id="isoBox1" class="iso-group" transform="translate(360, 80)">
+          <!-- Ground Shadow -->
+          <ellipse cx="0" cy="115" rx="55" ry="18" fill="#000" opacity="0.35" filter="url(#boxShadow)" />
+
+          <!-- Box Geometry (Centred around 0,0) -->
+          <!-- Top Face -->
+          <polygon points="0,-40  55,-12  0,16  -55,-12" fill="url(#cardboardTop)" stroke="rgba(0,0,0,0.15)" stroke-width="1" />
+          <!-- Tape on Top Face -->
+          <polygon points="-8,-36  8,-28  8,12  -8,4" fill="url(#tapeGradient)" opacity="0.9" />
+
+          <!-- Front Left Face -->
+          <polygon points="-55,-12  0,16  0,75  -55,47" fill="url(#cardboardFront)" stroke="rgba(0,0,0,0.15)" stroke-width="1" />
+          <!-- Tape on Front Left Face -->
+          <polygon points="-8,12  0,16  0,75  -8,71" fill="url(#tapeGradient)" opacity="0.9" />
+          <!-- White REG Label Badge -->
+          <g transform="translate(-32, 22) rotate(18)">
+            <rect x="-14" y="-8" width="28" height="16" rx="3" fill="#ffffff" stroke="#d0d0d0" stroke-width="1" />
+            <text x="0" y="4" font-family="Space Mono, monospace" font-size="9" font-weight="800" fill="#06245c" text-anchor="middle">REG</text>
+          </g>
+
+          <!-- Front Right Face -->
+          <polygon points="0,16  55,-12  55,47  0,75" fill="url(#cardboardRight)" stroke="rgba(0,0,0,0.15)" stroke-width="1" />
+          <!-- Tape on Front Right Face -->
+          <polygon points="0,16  8,12  8,71  0,75" fill="url(#tapeGradient)" opacity="0.9" />
+        </g>
+
+        <!-- ISOMETRIC BOX 2 (Top Right Box) -->
+        <g id="isoBox2" class="iso-group" transform="translate(510, 85)">
+          <!-- Ground Shadow -->
+          <ellipse cx="0" cy="85" rx="42" ry="14" fill="#000" opacity="0.3" filter="url(#boxShadow)" />
+
+          <!-- Top Face -->
+          <polygon points="0,-30  42,-9  0,12  -42,-9" fill="url(#cardboardTop)" stroke="rgba(0,0,0,0.15)" stroke-width="1" />
+          <polygon points="-6,-27  6,-21  6,9  -6,3" fill="url(#tapeGradient)" opacity="0.9" />
+
+          <!-- Front Left Face -->
+          <polygon points="-42,-9  0,12  0,55  -42,34" fill="url(#cardboardFront)" stroke="rgba(0,0,0,0.15)" stroke-width="1" />
+          <!-- SP • PCS Badge -->
+          <g transform="translate(-22, 16) rotate(18)">
+            <rect x="-16" y="-7" width="32" height="14" rx="3" fill="#ffffff" stroke="#d0d0d0" stroke-width="1" />
+            <text x="0" y="3" font-family="Space Mono, monospace" font-size="7" font-weight="800" fill="#06245c" text-anchor="middle">SP • PCS</text>
+          </g>
+
+          <!-- Front Right Face -->
+          <polygon points="0,12  42,-9  42,34  0,55" fill="url(#cardboardRight)" stroke="rgba(0,0,0,0.15)" stroke-width="1" />
+        </g>
+
+        <!-- ISOMETRIC BOX 3 (Bottom Right Box) -->
+        <g id="isoBox3" class="iso-group" transform="translate(430, 240)">
+          <!-- Ground Shadow -->
+          <ellipse cx="0" cy="95" rx="48" ry="15" fill="#000" opacity="0.35" filter="url(#boxShadow)" />
+
+          <!-- Top Face -->
+          <polygon points="0,-32  48,-10  0,12  -48,-10" fill="url(#cardboardTop)" stroke="rgba(0,0,0,0.15)" stroke-width="1" />
+          <polygon points="-48,-10  0,12  0,6  -48,-16" fill="url(#tapeGradient)" opacity="0.8" />
+
+          <!-- Front Left Face -->
+          <polygon points="-48,-10  0,12  0,62  -48,40" fill="url(#cardboardFront)" stroke="rgba(0,0,0,0.15)" stroke-width="1" />
+
+          <!-- Front Right Face -->
+          <polygon points="0,12  48,-10  48,40  0,62" fill="url(#cardboardRight)" stroke="rgba(0,0,0,0.15)" stroke-width="1" />
+          <!-- Horizontal Tape Belt -->
+          <polygon points="0,32  48,10  48,22  0,44" fill="url(#tapeGradient)" opacity="0.9" />
+        </g>
+      </svg>
 
       <div class="visual-main">
         <small>DO RECEBIMENTO À EXPEDIÇÃO</small>
@@ -349,34 +404,31 @@ document.querySelectorAll('.counter').forEach(el=>{
   });
 });
 
-// Fluid Organic Floating Physics for 3D Boxes in Hero
-gsap.to('#heroBox1', {
-  y: -16,
-  rotationZ: 2,
-  duration: 4,
+// Fluid Organic Floating Physics for SVG Isometric Boxes
+gsap.to('#isoBox1', {
+  y: '-=12',
+  duration: 3.5,
   repeat: -1,
   yoyo: true,
   ease: 'sine.inOut'
 });
 
-gsap.to('#heroBox2', {
-  y: -22,
-  rotationZ: -3,
-  duration: 5,
+gsap.to('#isoBox2', {
+  y: '-=16',
+  duration: 4.2,
   repeat: -1,
   yoyo: true,
   ease: 'sine.inOut',
-  delay: 0.5
+  delay: 0.4
 });
 
-gsap.to('#heroBox3', {
-  y: -18,
-  rotationZ: 4,
-  duration: 4.5,
+gsap.to('#isoBox3', {
+  y: '-=14',
+  duration: 3.8,
   repeat: -1,
   yoyo: true,
   ease: 'sine.inOut',
-  delay: 1
+  delay: 0.8
 });
 
 // Interactive Hero Parallax on Mouse Move
@@ -387,13 +439,13 @@ if(heroVisual) {
     const x = (e.clientX - rect.left) / rect.width - 0.5;
     const y = (e.clientY - rect.top) / rect.height - 0.5;
 
-    gsap.to('#heroBox1', { x: x * 30, y: y * 30, duration: 0.8, ease: 'power2.out' });
-    gsap.to('#heroBox2', { x: x * 45, y: y * 45, duration: 0.8, ease: 'power2.out' });
-    gsap.to('#heroBox3', { x: x * -25, y: y * -25, duration: 0.8, ease: 'power2.out' });
+    gsap.to('#isoBox1', { x: x * 25, y: y * 25, duration: 0.8, ease: 'power2.out' });
+    gsap.to('#isoBox2', { x: x * 35, y: y * 35, duration: 0.8, ease: 'power2.out' });
+    gsap.to('#isoBox3', { x: x * -20, y: y * -20, duration: 0.8, ease: 'power2.out' });
   });
 
   heroVisual.addEventListener('mouseleave', () => {
-    gsap.to('#heroBox1, #heroBox2, #heroBox3', { x: 0, y: 0, duration: 1.2, ease: 'power2.out' });
+    gsap.to('#isoBox1, #isoBox2, #isoBox3', { x: 0, y: 0, duration: 1.2, ease: 'power2.out' });
   });
 }
 
